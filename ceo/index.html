@@ -1,498 +1,281 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="js/support.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./js/support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#000000">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#000000"/><text x="100" y="115" font-family="Georgia,serif" font-size="80" fill="#0B58EC" text-anchor="middle">CV</text></svg>
+</template>
 </head>
-
 <body>
-  <x-dc>
-    <helmet>
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@700&display=swap"
-        rel="stylesheet">
-      <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-      <style>
-        * {
-          box-sizing: border-box;
-        }
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="./js/image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F5F0E6; }
+  html { scroll-behavior: smooth; }
+  #experience, #skills, #services, #contact { scroll-margin-top: 88px; }
+  @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-25%); } }
 
-        body {
-          margin: 0;
-          background: #F5F0E6;
-        }
+  @media (max-width: 768px) {
+    .px40 { padding-left: 20px !important; padding-right: 20px !important; }
+  }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .edu-inner { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .exp-grid { grid-template-columns: 1fr !important; }
+    .comp-grid { grid-template-columns: 1fr !important; }
+    .comp-cell { border-right: none !important; }
+  }
+  @media (max-width: 900px) {
+    .hero-h1 { font-size: 64px !important; }
+  }
+  @media (max-width: 480px) {
+    .hero-h1 { font-size: 44px !important; }
+  }
+  @media (max-width: 640px) {
+    .ach-grid { grid-template-columns: 1fr !important; }
+    .nav-link { display: none !important; }
+    .marquee-item { font-size: 18px !important; padding: 0 16px !important; }
+    .services-grid { grid-template-columns: 1fr !important; }
+    .hero-section { padding-top: 64px !important; padding-bottom: 40px !important; }
+    .prev-exp-grid { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 768px) {
+    .strip-grid { grid-template-columns: 1fr !important; }
+    .strip-cell { border-right: none !important; border-bottom: 1px solid #DAD3C2; padding: 24px 0 !important; }
+  }
+</style>
+</helmet>
 
-        html {
-          scroll-behavior: smooth;
-        }
+<div style="font-family:'Archivo',sans-serif; background:#FFFFFF; color:#000000;">
 
-        #experience,
-        #skills,
-        #services,
-        #contact {
-          scroll-margin-top: 88px;
-        }
+  <nav class="px40" style="position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.94); backdrop-filter:blur(6px); border-bottom:2px solid #DAD3C2; padding:20px 40px; display:flex; align-items:center; justify-content:space-between;">
+    <span style="font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.04em; color:#000000;">AK <span style="color:#0B58EC;">/</span> DEVMINIFIED</span>
+    <div style="display:flex; gap:32px; align-items:center;">
+      <a href="#experience" class="nav-link" style="font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#44444A; text-decoration:none;" style-hover="color:#0B58EC;">Experience</a>
+      <a href="#skills" class="nav-link" style="font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#44444A; text-decoration:none;" style-hover="color:#0B58EC;">Skills</a>
+      <a href="#services" class="nav-link" style="font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#44444A; text-decoration:none;" style-hover="color:#0B58EC;">Services</a>
+      <a href="#contact" style="background:#000000; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:11px 22px; border-radius:8px; border:2px solid #000000; transition:all 150ms ease;" style-hover="background:#0B58EC; border-color:#0B58EC;">Let's Talk</a>
+    </div>
+  </nav>
 
-        @keyframes marquee-scroll {
-          from {
-            transform: translateX(0);
-          }
+  <section class="px40 hero-grid hero-section" style="max-width:1440px; margin:0 auto; padding:100px 40px 72px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:start;">
+    <div style="display:flex; flex-direction:column; align-items:flex-start; gap:24px; padding-top:12px;">
+      <span style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#0B58EC;">CEO &amp; Founder — DevMinified</span>
+      <h1 class="hero-h1" style="font-family:'Bebas Neue',sans-serif; font-size:104px; line-height:0.88; letter-spacing:0.005em; text-transform:uppercase; color:#000000; margin:0;">Abubakar<br/>Khalid</h1>
+      <p style="font-family:'Archivo',sans-serif; font-size:17px; font-weight:500; line-height:1.7; color:#44444A; margin:0; max-width:520px; border-left:3px solid #0B58EC; padding-left:20px;">Entrepreneur and technology leader with extensive experience building and scaling software solutions for startups and businesses worldwide. Founder and CEO of DevMinified, a software development agency specializing in custom web applications, mobile apps, AI solutions, cloud infrastructure, and digital transformation. Experienced in business strategy, client acquisition, project delivery, team leadership, and technical consulting. Passionate about building high-performing engineering teams and delivering innovative solutions that solve real business problems.</p>
+      <div style="display:flex; gap:14px; margin-top:8px;">
+        <a href="#contact" style="background:#0B58EC; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #0B58EC; transition:all 150ms ease;" style-hover="background:#3B7BFF; border-color:#3B7BFF; box-shadow:0 8px 32px rgba(11,88,236,.35); transform:translateY(-2px);">Let's Talk</a>
+        <a href="#experience" style="background:transparent; color:#000000; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #000000; transition:all 150ms ease;" style-hover="border-color:#0B58EC; color:#0B58EC; transform:translateY(-2px);">My Work</a>
+        <a href="images/CEO-CV.pdf" download style="background:transparent; color:#000000; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #000000; transition:all 150ms ease;" style-hover="border-color:#0B58EC; color:#0B58EC; transform:translateY(-2px);">Download CV</a>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <div style="width:100%; aspect-ratio:4/5; border-radius:20px; overflow:hidden; border:3px solid #000000; background:#000000;">
+        <img src="images/abubakar-new.jpg" alt="Abubakar Khalid" style="width:100%; height:100%; object-fit:cover; object-position:50% 15%; display:block; filter:grayscale(1) contrast(1.08);"/>
+      </div>
+      <div style="position:absolute; bottom:-18px; left:-18px; background:#000000; color:#FFFFFF; padding:14px 20px; border-radius:8px; display:flex; flex-direction:column; gap:2px;">
+        <span style="font-family:'Bebas Neue',sans-serif; font-size:26px; line-height:1;">2022</span>
+        <span style="font-family:'Archivo Narrow',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#A4A4AC;">Founded DevMinified</span>
+      </div>
+    </div>
+  </section>
 
-          to {
-            transform: translateX(-50%);
-          }
-        }
+  <div style="background:#000000; padding:16px 0; overflow:hidden; white-space:nowrap;">
+    <div style="display:inline-flex; animation:marquee-scroll 40s linear infinite;">
+      <sc-for list="{{ marqueeItems }}" as="m" hint-placeholder-count="2">
+        <span class="marquee-item" style="font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:0.02em; color:{{ m.color }}; padding:0 28px;">{{ m.text }}</span>
+      </sc-for>
+    </div>
+  </div>
 
-        @media (max-width: 768px) {
-          .px40 {
-            padding-left: 20px !important;
-            padding-right: 20px !important;
-          }
-        }
-
-        @media (max-width: 900px) {
-          .hero-grid {
-            grid-template-columns: 1fr !important;
-            gap: 32px !important;
-          }
-
-          .edu-inner {
-            grid-template-columns: 1fr !important;
-            gap: 32px !important;
-          }
-
-          .exp-grid {
-            grid-template-columns: 1fr !important;
-          }
-
-          .comp-grid {
-            grid-template-columns: 1fr !important;
-          }
-
-          .comp-cell {
-            border-right: none !important;
-          }
-        }
-
-        @media (max-width: 900px) {
-          .hero-h1 {
-            font-size: 64px !important;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .hero-h1 {
-            font-size: 44px !important;
-          }
-        }
-
-        @media (max-width: 640px) {
-          .ach-grid {
-            grid-template-columns: 1fr !important;
-          }
-
-          .nav-link {
-            display: none !important;
-          }
-
-          .marquee-item {
-            font-size: 18px !important;
-            padding: 0 16px !important;
-          }
-
-          .services-grid {
-            grid-template-columns: 1fr !important;
-          }
-
-          .hero-section {
-            padding-top: 64px !important;
-            padding-bottom: 40px !important;
-          }
-
-          .prev-exp-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-
-        @media (max-width: 768px) {
-          .strip-grid {
-            grid-template-columns: 1fr !important;
-          }
-
-          .strip-cell {
-            border-right: none !important;
-            border-bottom: 1px solid #DAD3C2;
-            padding: 24px 0 !important;
-          }
-        }
-      </style>
-    </helmet>
-
-    <div style="font-family:'Archivo',sans-serif; background:#FFFFFF; color:#000000;">
-
-      <nav class="px40"
-        style="position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.94); backdrop-filter:blur(6px); border-bottom:2px solid #DAD3C2; padding:20px 40px; display:flex; align-items:center; justify-content:space-between;">
-        <span style="font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.04em; color:#000000;">AK
-          <span style="color:#0B58EC;">/</span> DEVMINIFIED</span>
-        <div style="display:flex; gap:32px; align-items:center;">
-          <a href="#experience" class="nav-link"
-            style="font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#44444A; text-decoration:none;"
-            style-hover="color:#0B58EC;">Experience</a>
-          <a href="#skills" class="nav-link"
-            style="font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#44444A; text-decoration:none;"
-            style-hover="color:#0B58EC;">Skills</a>
-          <a href="#services" class="nav-link"
-            style="font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#44444A; text-decoration:none;"
-            style-hover="color:#0B58EC;">Services</a>
-          <a href="#contact"
-            style="background:#000000; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:11px 22px; border-radius:8px; border:2px solid #000000; transition:all 150ms ease;"
-            style-hover="background:#0B58EC; border-color:#0B58EC;">Let's Talk</a>
-        </div>
-      </nav>
-
-      <section class="px40 hero-grid hero-section"
-        style="max-width:1440px; margin:0 auto; padding:100px 40px 72px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:start;">
-        <div style="display:flex; flex-direction:column; align-items:flex-start; gap:24px; padding-top:12px;">
-          <span
-            style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#0B58EC;">CEO
-            &amp; Founder — DevMinified</span>
-          <h1 class="hero-h1"
-            style="font-family:'Bebas Neue',sans-serif; font-size:104px; line-height:0.88; letter-spacing:0.005em; text-transform:uppercase; color:#000000; margin:0;">
-            Abubakar<br />Khalid</h1>
-          <p
-            style="font-family:'Archivo',sans-serif; font-size:17px; font-weight:500; line-height:1.7; color:#44444A; margin:0; max-width:520px; border-left:3px solid #0B58EC; padding-left:20px;">
-            Entrepreneur and technology leader with extensive experience building and scaling software solutions for
-            startups and businesses worldwide. Founder and CEO of DevMinified, a software development agency
-            specializing in custom web applications, mobile apps, AI solutions, cloud infrastructure, and digital
-            transformation. Experienced in business strategy, client acquisition, project delivery, team leadership, and
-            technical consulting. Passionate about building high-performing engineering teams and delivering innovative
-            solutions that solve real business problems.</p>
-          <div style="display:flex; gap:14px; margin-top:8px;">
-            <a href="#contact"
-              style="background:#0B58EC; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #0B58EC; transition:all 150ms ease;"
-              style-hover="background:#3B7BFF; border-color:#3B7BFF; box-shadow:0 8px 32px rgba(11,88,236,.35); transform:translateY(-2px);">Let's
-              Talk</a>
-            <a href="#experience"
-              style="background:transparent; color:#000000; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #000000; transition:all 150ms ease;"
-              style-hover="border-color:#0B58EC; color:#0B58EC; transform:translateY(-2px);">My Work</a>
-          </div>
-        </div>
-        <div style="position:relative;">
-          <div
-            style="width:100%; aspect-ratio:4/5; border-radius:20px; overflow:hidden; border:3px solid #000000; background:#000000;">
-            <img src="images/abubakar-new.jpg" alt="Abubakar Khalid"
-              style="width:100%; height:100%; object-fit:cover; object-position:50% 15%; display:block; filter:grayscale(1) contrast(1.08);" />
-          </div>
-          <div
-            style="position:absolute; bottom:-18px; left:-18px; background:#000000; color:#FFFFFF; padding:14px 20px; border-radius:8px; display:flex; flex-direction:column; gap:2px;">
-            <span style="font-family:'Bebas Neue',sans-serif; font-size:26px; line-height:1;">2022</span>
-            <span
-              style="font-family:'Archivo Narrow',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#A4A4AC;">Founded
-              DevMinified</span>
-          </div>
-        </div>
-      </section>
-
-      <div style="background:#000000; padding:16px 0; overflow:hidden; white-space:nowrap;">
-        <div style="display:inline-flex; animation:marquee-scroll 24s linear infinite;">
-          <sc-for list="{{ marqueeItems }}" as="m" hint-placeholder-count="2">
-            <span class="marquee-item"
-              style="font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:0.02em; color:{{ m.color }}; padding:0 28px;">{{
-              m.text }}</span>
+  <section id="experience" class="px40" style="max-width:1440px; margin:0 auto; padding:80px 40px;">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:12px;">
+      <h2 style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0;">Chief Executive Officer &amp; Founder</h2>
+      <span style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#76767E;">DevMinified · 2022 – Present</span>
+    </div>
+    <p style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#0B58EC; margin:0 0 40px;">What I Do Day to Day</p>
+    <div class="exp-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(420px,1fr)); gap:48px;">
+      <sc-for list="{{ experienceCategories }}" as="cat" hint-placeholder-count="7">
+        <div>
+          <h3 style="font-family:'Archivo',sans-serif; font-size:18px; font-weight:800; text-transform:none; color:#000000; margin:0 0 14px; padding-bottom:10px; border-bottom:2px solid #000000;">{{ cat.name }}</h3>
+          <sc-for list="{{ cat.bullets }}" as="bullet" hint-placeholder-count="5">
+            <div style="display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid #DAD3C2;">
+              <i data-lucide="check" style="width:16px; height:16px; color:#0B58EC; flex-shrink:0; margin-top:3px;"></i>
+              <span style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.5; color:#333333;">{{ bullet.text }}</span>
+            </div>
           </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="px40" style="max-width:1440px; margin:0 auto; padding:0 40px 80px;">
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0 0 36px;">Previous Experience</h2>
+    <div class="prev-exp-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); gap:32px;">
+      <sc-for list="{{ previousExperience }}" as="job" hint-placeholder-count="3">
+        <div style="border:2px solid #DAD3C2; border-radius:12px; padding:28px; display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <h3 style="font-family:'Archivo',sans-serif; font-size:18px; font-weight:800; color:#000000; margin:0 0 4px;">{{ job.company }}</h3>
+            <div style="width:32px; height:2px; background:#0B58EC; margin:10px 0 14px;"></div>
+            <p style="font-family:'Archivo',sans-serif; font-size:16px; font-weight:500; color:#333333; margin:0 0 12px;">{{ job.role }}</p>
+            <span style="display:inline-block; background:#0B58EC; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.06em; padding:6px 14px; border-radius:999px;">{{ job.dates }}</span>
+          </div>
+          <sc-for list="{{ job.bullets }}" as="bullet" hint-placeholder-count="5">
+            <div style="display:flex; gap:10px; align-items:flex-start;">
+              <i data-lucide="chevron-right" style="width:16px; height:16px; color:#0B58EC; flex-shrink:0; margin-top:3px;"></i>
+              <span style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.6; color:#333333;">{{ bullet }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="edu-grid" style="background:#000000; padding:80px 40px;">
+    <div class="edu-inner" style="max-width:1440px; margin:0 auto; display:grid; grid-template-columns:0.6fr 1.4fr; gap:56px; align-items:center;">
+      <div style="width:100%; aspect-ratio:4/3; border-radius:20px; overflow:hidden; border:3px solid #2A2A2E; background:#0A0A0C; display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 240 300" style="width:80%; height:80%;" fill="none">
+          <path d="M40 120 L120 84 L200 120 L120 156 Z" stroke="#0B58EC" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M70 132 V178 Q120 200 170 178 V132" stroke="#3B7BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="200" y1="120" x2="200" y2="168" stroke="#3B7BFF" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="200" cy="176" r="5" fill="#3B7BFF"/>
+          <rect x="56" y="210" width="128" height="14" rx="3" stroke="#44444A" stroke-width="2"/>
+          <rect x="66" y="228" width="108" height="10" rx="3" stroke="#44444A" stroke-width="2"/>
+          <rect x="76" y="244" width="88" height="10" rx="3" stroke="#44444A" stroke-width="2"/>
+        </svg>
+      </div>
+      <div>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#FFFFFF; margin:0 0 28px;">Academic Qualifications</h2>
+        <div style="display:flex; flex-direction:column; gap:20px; border-left:3px solid #0B58EC; padding-left:24px;">
+          <p style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.7; color:#A4A4AC; margin:0;">My academic journey has provided me with a strong foundation in computer science, software engineering, and technology leadership. I earned a Bachelor of Science (B.S.) in Computer Science from Virtual University of Pakistan, where I developed a comprehensive understanding of programming, software development, database systems, networking, algorithms, and modern computing principles.</p>
+          <p style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.7; color:#A4A4AC; margin:0;">Driven by a passion for advanced research and continuous learning, I pursued an M.Phil. in Computer Science from the University of Gujrat. This postgraduate qualification strengthened my expertise in advanced software engineering concepts, research methodologies, emerging technologies, system architecture, and analytical problem-solving. It also enhanced my ability to evaluate complex technical challenges, develop innovative solutions, and make strategic technology decisions.</p>
+          <p style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.7; color:#A4A4AC; margin:0;">My academic background, combined with extensive professional experience, enables me to bridge the gap between technology and business. It has equipped me with the technical depth, research mindset, and leadership perspective required to drive digital transformation, build high-performing engineering teams, and deliver scalable technology solutions that create measurable business value.</p>
         </div>
       </div>
-
-      <section id="experience" class="px40" style="max-width:1440px; margin:0 auto; padding:80px 40px;">
-        <div
-          style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:12px;">
-          <h2
-            style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0;">
-            Chief Executive Officer &amp; Founder</h2>
-          <span
-            style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#76767E;">DevMinified
-            · 2022 – Present</span>
-        </div>
-        <p
-          style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#0B58EC; margin:0 0 40px;">
-          What I Do Day to Day</p>
-        <div class="exp-grid"
-          style="display:grid; grid-template-columns:repeat(auto-fit, minmax(420px,1fr)); gap:48px;">
-          <sc-for list="{{ experienceCategories }}" as="cat" hint-placeholder-count="7">
-            <div>
-              <h3
-                style="font-family:'Archivo',sans-serif; font-size:18px; font-weight:800; text-transform:none; color:#000000; margin:0 0 14px; padding-bottom:10px; border-bottom:2px solid #000000;">
-                {{ cat.name }}</h3>
-              <sc-for list="{{ cat.bullets }}" as="bullet" hint-placeholder-count="5">
-                <div
-                  style="display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid #DAD3C2;">
-                  <i data-lucide="check"
-                    style="width:16px; height:16px; color:#0B58EC; flex-shrink:0; margin-top:3px;"></i>
-                  <span style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.5; color:#333333;">{{
-                    bullet.text }}</span>
-                </div>
-              </sc-for>
-            </div>
-          </sc-for>
-        </div>
-      </section>
-
-      <section class="px40" style="max-width:1440px; margin:0 auto; padding:0 40px 80px;">
-        <h2
-          style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0 0 36px;">
-          Previous Experience</h2>
-        <div class="prev-exp-grid"
-          style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); gap:32px;">
-          <sc-for list="{{ previousExperience }}" as="job" hint-placeholder-count="3">
-            <div
-              style="border:2px solid #DAD3C2; border-radius:12px; padding:28px; display:flex; flex-direction:column; gap:16px;">
-              <div>
-                <h3
-                  style="font-family:'Archivo',sans-serif; font-size:18px; font-weight:800; color:#000000; margin:0 0 4px;">
-                  {{ job.company }}</h3>
-                <div style="width:32px; height:2px; background:#0B58EC; margin:10px 0 14px;"></div>
-                <p
-                  style="font-family:'Archivo',sans-serif; font-size:16px; font-weight:500; color:#333333; margin:0 0 12px;">
-                  {{ job.role }}</p>
-                <span
-                  style="display:inline-block; background:#0B58EC; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.06em; padding:6px 14px; border-radius:999px;">{{
-                  job.dates }}</span>
-              </div>
-              <sc-for list="{{ job.bullets }}" as="bullet" hint-placeholder-count="5">
-                <div style="display:flex; gap:10px; align-items:flex-start;">
-                  <i data-lucide="chevron-right"
-                    style="width:16px; height:16px; color:#0B58EC; flex-shrink:0; margin-top:3px;"></i>
-                  <span style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.6; color:#333333;">{{
-                    bullet }}</span>
-                </div>
-              </sc-for>
-            </div>
-          </sc-for>
-        </div>
-      </section>
-
-      <section class="edu-grid" style="background:#000000; padding:80px 40px;">
-        <div class="edu-inner"
-          style="max-width:1440px; margin:0 auto; display:grid; grid-template-columns:0.6fr 1.4fr; gap:56px; align-items:center;">
-          <div
-            style="width:100%; aspect-ratio:4/3; border-radius:20px; overflow:hidden; border:3px solid #2A2A2E; background:#0A0A0C; display:flex; align-items:center; justify-content:center;">
-            <svg viewBox="0 0 240 300" style="width:80%; height:80%;" fill="none">
-              <path d="M40 120 L120 84 L200 120 L120 156 Z" stroke="#0B58EC" stroke-width="3" stroke-linejoin="round" />
-              <path d="M70 132 V178 Q120 200 170 178 V132" stroke="#3B7BFF" stroke-width="3" stroke-linecap="round"
-                stroke-linejoin="round" />
-              <line x1="200" y1="120" x2="200" y2="168" stroke="#3B7BFF" stroke-width="3" stroke-linecap="round" />
-              <circle cx="200" cy="176" r="5" fill="#3B7BFF" />
-              <rect x="56" y="210" width="128" height="14" rx="3" stroke="#44444A" stroke-width="2" />
-              <rect x="66" y="228" width="108" height="10" rx="3" stroke="#44444A" stroke-width="2" />
-              <rect x="76" y="244" width="88" height="10" rx="3" stroke="#44444A" stroke-width="2" />
-            </svg>
-          </div>
-          <div>
-            <h2
-              style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#FFFFFF; margin:0 0 28px;">
-              Academic Qualifications</h2>
-            <div
-              style="display:flex; flex-direction:column; gap:20px; border-left:3px solid #0B58EC; padding-left:24px;">
-              <p style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.7; color:#A4A4AC; margin:0;">My
-                academic journey has provided me with a strong foundation in computer science, software engineering, and
-                technology leadership. I earned a Bachelor of Science (B.S.) in Computer Science from Virtual University
-                of Pakistan, where I developed a comprehensive understanding of programming, software development,
-                database systems, networking, algorithms, and modern computing principles.</p>
-              <p style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.7; color:#A4A4AC; margin:0;">
-                Driven by a passion for advanced research and continuous learning, I pursued an M.Phil. in Computer
-                Science from the University of Gujrat. This postgraduate qualification strengthened my expertise in
-                advanced software engineering concepts, research methodologies, emerging technologies, system
-                architecture, and analytical problem-solving. It also enhanced my ability to evaluate complex technical
-                challenges, develop innovative solutions, and make strategic technology decisions.</p>
-              <p style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.7; color:#A4A4AC; margin:0;">My
-                academic background, combined with extensive professional experience, enables me to bridge the gap
-                between technology and business. It has equipped me with the technical depth, research mindset, and
-                leadership perspective required to drive digital transformation, build high-performing engineering
-                teams, and deliver scalable technology solutions that create measurable business value.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="px40" style="max-width:1440px; margin:0 auto; padding:64px 40px 64px;">
-        <div
-          style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:12px;">
-          <h2
-            style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0;">
-            Key Achievements</h2>
-          <span
-            style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#76767E;">Since
-            2022</span>
-        </div>
-        <div class="ach-grid"
-          style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0; border-top:2px solid #000000;">
-          <sc-for list="{{ achievements }}" as="ach" hint-placeholder-count="8">
-            <div
-              style="display:flex; gap:16px; align-items:flex-start; padding:22px 24px 22px 0; border-bottom:1px solid #DAD3C2;">
-              <div
-                style="width:32px; height:32px; border-radius:8px; background:#0B58EC; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <i data-lucide="trophy" style="width:16px; height:16px; color:#FFFFFF;"></i>
-              </div>
-              <span
-                style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.6; color:#333333; padding-top:6px;">{{
-                ach.text }}</span>
-            </div>
-          </sc-for>
-        </div>
-      </section>
-
-      <section id="skills" class="px40" style="max-width:1440px; margin:0 auto; padding:64px 40px 48px;">
-        <h2
-          style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0 0 36px;">
-          Core Competencies</h2>
-        <div class="comp-grid"
-          style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:2px solid #000000; border-left:2px solid #000000;">
-          <sc-for list="{{ competencyGroups }}" as="grp" hint-placeholder-count="3">
-            <div class="comp-cell"
-              style="border-right:2px solid #000000; border-bottom:2px solid #000000; padding:26px 24px; background:{{ $index % 2 === 0 ? '#FFFFFF' : '#FAFAFA' }};">
-              <h3
-                style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#0B58EC; margin:0 0 14px;">
-                {{ grp.name }}</h3>
-              <p style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.7; color:#333333; margin:0;">{{
-                grp.items }}</p>
-            </div>
-          </sc-for>
-        </div>
-      </section>
-
-      <section class="px40" style="max-width:1440px; margin:0 auto; padding:0 40px 48px;">
-        <h2
-          style="font-family:'Bebas Neue',sans-serif; font-size:32px; line-height:1; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0 0 20px;">
-          Technical Knowledge</h2>
-        <p style="font-family:'Archivo',sans-serif; font-size:14px; color:#76767E; margin:0 0 20px; max-width:600px;">
-          Still hands-on with the stack behind every project we ship.</p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <sc-for list="{{ techStack }}" as="tech" hint-placeholder-count="19">
-            <span
-              style="font-family:'Archivo',sans-serif; font-size:14px; font-weight:600; color:#000000; background:#FFFFFF; border:2px solid #DAD3C2; border-radius:8px; padding:10px 16px;">{{
-              tech }}</span>
-          </sc-for>
-        </div>
-      </section>
-
-      <section class="px40" style="max-width:1440px; margin:0 auto; padding:0 40px 48px;">
-        <h2
-          style="font-family:'Bebas Neue',sans-serif; font-size:32px; line-height:1; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0 0 20px;">
-          Tools</h2>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <sc-for list="{{ tools }}" as="tool" hint-placeholder-count="12">
-            <span
-              style="font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; color:#44444A; background:#F2EFE8; border:1px solid #DAD3C2; border-radius:999px; padding:8px 16px;">{{
-              tool }}</span>
-          </sc-for>
-        </div>
-      </section>
-
-      <section class="px40 strip-grid"
-        style="max-width:1440px; margin:0 auto; padding:16px 40px 64px; display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:2px solid #DAD3C2;">
-        <div class="strip-cell" style="padding:32px 32px 0 0; border-right:2px solid #DAD3C2;">
-          <h3
-            style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#0B58EC; margin:0 0 14px;">
-            Industries</h3>
-          <p style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.8; color:#333333; margin:0;">
-            Healthcare, E-commerce, Real Estate, Education, FinTech, Logistics, SaaS, Marketing, Manufacturing,
-            Professional Services</p>
-        </div>
-        <div class="strip-cell" style="padding:32px; border-right:2px solid #DAD3C2;">
-          <h3
-            style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#0B58EC; margin:0 0 14px;">
-            Certifications</h3>
-          <p style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.8; color:#333333; margin:0;">AWS,
-            Scrum, Google, Microsoft, HubSpot, Meta</p>
-        </div>
-        <div class="strip-cell" style="padding:32px 0 0 32px;">
-          <h3
-            style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#0B58EC; margin:0 0 14px;">
-            Languages</h3>
-          <p style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.8; color:#333333; margin:0;">English
-            — Professional Working Proficiency<br />Urdu — Native</p>
-        </div>
-      </section>
-
-      <section id="services" style="background:#000000; padding:80px 24px; font-family:'Archivo',sans-serif;">
-        <div style="max-width:1440px; margin:0 auto;">
-          <div
-            style="display:flex; flex-direction:column; align-items:flex-start; gap:16px; margin-bottom:56px; max-width:720px;">
-            <span
-              style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#0B58EC;">What
-              I Build</span>
-            <h2
-              style="font-family:'Bebas Neue',sans-serif; font-size:56px; line-height:0.95; letter-spacing:0.015em; text-transform:uppercase; color:#FFFFFF; margin:0;">
-              Services Offered</h2>
-            <p style="font-family:'Archivo',sans-serif; font-size:18px; line-height:1.5; color:#A4A4AC; margin:0;">
-              End-to-end product and engineering leadership, from first line of code to scaled infrastructure.</p>
-          </div>
-          <div class="services-grid"
-            style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px;">
-            <sc-for list="{{ services }}" as="svc" hint-placeholder-count="14">
-              <article
-                style="background:#141416; border:2px solid #2A2A2E; border-radius:12px; padding:28px 24px; display:flex; flex-direction:column; gap:20px; transition:border-color 200ms cubic-bezier(.2,.8,.2,1), transform 200ms cubic-bezier(.2,.8,.2,1);"
-                style-hover="border-color:#3A3A40; transform:translateY(-2px);">
-                <div
-                  style="width:48px; height:48px; border-radius:8px; border:2px solid #0B58EC; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                  <i data-lucide="{{ svc.icon }}" style="width:22px; height:22px; color:#0B58EC;"></i>
-                </div>
-                <h3
-                  style="font-family:'Archivo',sans-serif; font-size:18px; font-weight:700; letter-spacing:-0.005em; text-transform:none; color:#FFFFFF; margin:0;">
-                  {{ svc.title }}</h3>
-              </article>
-            </sc-for>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact"
-        style="background:#000000; padding:100px 32px; text-align:center; border-top:1px solid #2A2A2E;">
-        <div style="max-width:680px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:20px;">
-          <span
-            style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#0B58EC;">Get
-            In Touch</span>
-          <h2
-            style="font-family:'Bebas Neue',sans-serif; font-size:60px; line-height:0.95; letter-spacing:0.015em; text-transform:uppercase; color:#FFFFFF; margin:0;">
-            Let's Build Something.</h2>
-          <p style="font-family:'Archivo',sans-serif; font-size:17px; line-height:1.6; color:#A4A4AC; margin:0;">Have a
-            product idea or engineering challenge? Reach out and let's talk scope, timeline, and stack.</p>
-          <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
-            <a href="mailto:uog.abubakar@gmail.com"
-              style="background:#0B58EC; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #0B58EC; transition:all 150ms ease; display:inline-flex; align-items:center; gap:8px;"
-              style-hover="background:#3B7BFF; border-color:#3B7BFF; box-shadow:0 8px 32px rgba(11,88,236,.35); transform:translateY(-2px);"><i
-                data-lucide="mail" style="width:16px;height:16px;"></i>Email Me</a>
-            <a href="https://www.linkedin.com/in/abubakar-khalid-334942133/" target="_blank" rel="noopener"
-              style="background:transparent; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #3A3A40; transition:all 150ms ease; display:inline-flex; align-items:center; gap:8px;"
-              style-hover="border-color:#0B58EC; color:#0B58EC; transform:translateY(-2px);"><i
-                data-lucide="external-link" style="width:16px;height:16px;"></i>LinkedIn Profile</a>
-          </div>
-        </div>
-      </section>
-
-      <footer style="background:#000000; border-top:1px solid #2A2A2E; padding:24px 32px; text-align:center;">
-        <span style="font-family:'Archivo',sans-serif; font-size:13px; color:#6B6B72;">© 2026 Abubakar Khalid ·
-          DevMinified</span>
-      </footer>
-
     </div>
+  </section>
 
-  </x-dc>
-  <script type="text/x-dc" data-dc-script>
+  <section class="px40" style="max-width:1440px; margin:0 auto; padding:64px 40px 64px;">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:12px;">
+      <h2 style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0;">Key Achievements</h2>
+      <span style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#76767E;">Since 2022</span>
+    </div>
+    <div class="ach-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0; border-top:2px solid #000000;">
+      <sc-for list="{{ achievements }}" as="ach" hint-placeholder-count="8">
+        <div style="display:flex; gap:16px; align-items:flex-start; padding:22px 24px 22px 0; border-bottom:1px solid #DAD3C2;">
+          <div style="width:32px; height:32px; border-radius:8px; background:#0B58EC; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <i data-lucide="trophy" style="width:16px; height:16px; color:#FFFFFF;"></i>
+          </div>
+          <span style="font-family:'Archivo',sans-serif; font-size:15px; line-height:1.6; color:#333333; padding-top:6px;">{{ ach.text }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="skills" class="px40" style="max-width:1440px; margin:0 auto; padding:64px 40px 48px;">
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:40px; line-height:0.95; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0 0 36px;">Core Competencies</h2>
+    <div class="comp-grid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:2px solid #000000; border-left:2px solid #000000;">
+      <sc-for list="{{ competencyGroups }}" as="grp" hint-placeholder-count="3">
+        <div class="comp-cell" style="border-right:2px solid #000000; border-bottom:2px solid #000000; padding:26px 24px; background:{{ $index % 2 === 0 ? '#FFFFFF' : '#FAFAFA' }};">
+          <h3 style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#0B58EC; margin:0 0 14px;">{{ grp.name }}</h3>
+          <p style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.7; color:#333333; margin:0;">{{ grp.items }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="px40" style="max-width:1440px; margin:0 auto; padding:0 40px 48px;">
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:32px; line-height:1; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0 0 20px;">Technical Knowledge</h2>
+    <p style="font-family:'Archivo',sans-serif; font-size:14px; color:#76767E; margin:0 0 20px; max-width:600px;">Still hands-on with the stack behind every project we ship.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      <sc-for list="{{ techStack }}" as="tech" hint-placeholder-count="19">
+        <span style="font-family:'Archivo',sans-serif; font-size:14px; font-weight:600; color:#000000; background:#FFFFFF; border:2px solid #DAD3C2; border-radius:8px; padding:10px 16px;">{{ tech }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="px40" style="max-width:1440px; margin:0 auto; padding:0 40px 48px;">
+    <h2 style="font-family:'Bebas Neue',sans-serif; font-size:32px; line-height:1; letter-spacing:0.01em; text-transform:uppercase; color:#000000; margin:0 0 20px;">Tools</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      <sc-for list="{{ tools }}" as="tool" hint-placeholder-count="12">
+        <span style="font-family:'Archivo Narrow',sans-serif; font-size:13px; font-weight:700; color:#44444A; background:#F2EFE8; border:1px solid #DAD3C2; border-radius:999px; padding:8px 16px;">{{ tool }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="px40 strip-grid" style="max-width:1440px; margin:0 auto; padding:16px 40px 64px; display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:2px solid #DAD3C2;">
+    <div class="strip-cell" style="padding:32px 32px 0 0; border-right:2px solid #DAD3C2;">
+      <h3 style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#0B58EC; margin:0 0 14px;">Industries</h3>
+      <p style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.8; color:#333333; margin:0;">Healthcare, E-commerce, Real Estate, Education, FinTech, Logistics, SaaS, Marketing, Manufacturing, Professional Services</p>
+    </div>
+    <div class="strip-cell" style="padding:32px; border-right:2px solid #DAD3C2;">
+      <h3 style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#0B58EC; margin:0 0 14px;">Certifications</h3>
+      <p style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.8; color:#333333; margin:0;">AWS, Scrum, Google, Microsoft, HubSpot, Meta</p>
+    </div>
+    <div class="strip-cell" style="padding:32px 0 0 32px;">
+      <h3 style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#0B58EC; margin:0 0 14px;">Languages</h3>
+      <p style="font-family:'Archivo',sans-serif; font-size:14px; line-height:1.8; color:#333333; margin:0;">English — Professional Working Proficiency<br/>Urdu — Native</p>
+    </div>
+  </section>
+
+  <section id="services" style="background:#000000; padding:80px 24px; font-family:'Archivo',sans-serif;">
+    <div style="max-width:1440px; margin:0 auto;">
+      <div style="display:flex; flex-direction:column; align-items:flex-start; gap:16px; margin-bottom:56px; max-width:720px;">
+        <span style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#0B58EC;">What I Build</span>
+        <h2 style="font-family:'Bebas Neue',sans-serif; font-size:56px; line-height:0.95; letter-spacing:0.015em; text-transform:uppercase; color:#FFFFFF; margin:0;">Services Offered</h2>
+        <p style="font-family:'Archivo',sans-serif; font-size:18px; line-height:1.5; color:#A4A4AC; margin:0;">End-to-end product and engineering leadership, from first line of code to scaled infrastructure.</p>
+      </div>
+      <div class="services-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px;">
+        <sc-for list="{{ services }}" as="svc" hint-placeholder-count="14">
+          <article style="background:#141416; border:2px solid #2A2A2E; border-radius:12px; padding:28px 24px; display:flex; flex-direction:column; gap:20px; transition:border-color 200ms cubic-bezier(.2,.8,.2,1), transform 200ms cubic-bezier(.2,.8,.2,1);" style-hover="border-color:#3A3A40; transform:translateY(-2px);">
+            <div style="width:48px; height:48px; border-radius:8px; border:2px solid #0B58EC; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <i data-lucide="{{ svc.icon }}" style="width:22px; height:22px; color:#0B58EC;"></i>
+            </div>
+            <h3 style="font-family:'Archivo',sans-serif; font-size:18px; font-weight:700; letter-spacing:-0.005em; text-transform:none; color:#FFFFFF; margin:0;">{{ svc.title }}</h3>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:#000000; padding:100px 32px; text-align:center; border-top:1px solid #2A2A2E;">
+    <div style="max-width:680px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:20px;">
+      <span style="font-family:'Archivo Narrow',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#0B58EC;">Get In Touch</span>
+      <h2 style="font-family:'Bebas Neue',sans-serif; font-size:60px; line-height:0.95; letter-spacing:0.015em; text-transform:uppercase; color:#FFFFFF; margin:0;">Let's Build Something.</h2>
+      <p style="font-family:'Archivo',sans-serif; font-size:17px; line-height:1.6; color:#A4A4AC; margin:0;">Have a product idea or engineering challenge? Reach out and let's talk scope, timeline, and stack.</p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+        <a href="mailto:uog.abubakar@gmail.com" style="background:#0B58EC; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #0B58EC; transition:all 150ms ease; display:inline-flex; align-items:center; gap:8px;" style-hover="background:#3B7BFF; border-color:#3B7BFF; box-shadow:0 8px 32px rgba(11,88,236,.35); transform:translateY(-2px);"><i data-lucide="mail" style="width:16px;height:16px;"></i>Email Me</a>
+        <a href="https://www.linkedin.com/in/abubakar-khalid-334942133/" target="_blank" rel="noopener" style="background:transparent; color:#FFFFFF; font-family:'Archivo Narrow',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; text-decoration:none; padding:16px 28px; border-radius:8px; border:2px solid #3A3A40; transition:all 150ms ease; display:inline-flex; align-items:center; gap:8px;" style-hover="border-color:#0B58EC; color:#0B58EC; transform:translateY(-2px);"><i data-lucide="external-link" style="width:16px;height:16px;"></i>LinkedIn Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#000000; border-top:1px solid #2A2A2E; padding:24px 32px; text-align:center;">
+    <span style="font-family:'Archivo',sans-serif; font-size:13px; color:#6B6B72;">© 2026 Abubakar Khalid · DevMinified</span>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   state = { activeTab: 0 };
 
-  marqueeItems = [
-    { text: 'CUSTOM SOFTWARE', color: '#FFFFFF' }, { text: 'SAAS PRODUCTS', color: '#0B58EC' },
-    { text: 'AI INTEGRATION', color: '#FFFFFF' }, { text: 'CLOUD INFRASTRUCTURE', color: '#0B58EC' },
-    { text: 'MOBILE APPS', color: '#FFFFFF' }, { text: 'CTO-AS-A-SERVICE', color: '#0B58EC' },
-    { text: 'CUSTOM SOFTWARE', color: '#FFFFFF' }, { text: 'SAAS PRODUCTS', color: '#0B58EC' },
-    { text: 'AI INTEGRATION', color: '#FFFFFF' }, { text: 'CLOUD INFRASTRUCTURE', color: '#0B58EC' },
-    { text: 'MOBILE APPS', color: '#FFFFFF' }, { text: 'CTO-AS-A-SERVICE', color: '#0B58EC' }
-  ];
+  marqueeItems = (() => {
+    const base = [
+      { text: 'CUSTOM SOFTWARE', color: '#FFFFFF' }, { text: 'SAAS PRODUCTS', color: '#0B58EC' },
+      { text: 'AI INTEGRATION', color: '#FFFFFF' }, { text: 'CLOUD INFRASTRUCTURE', color: '#0B58EC' },
+      { text: 'MOBILE APPS', color: '#FFFFFF' }, { text: 'CTO-AS-A-SERVICE', color: '#0B58EC' }
+    ];
+    return [...base, ...base, ...base, ...base];
+  })();
 
   experienceCategories = [
     { name: 'Business Leadership', bullets: [
@@ -593,14 +376,14 @@ class Component extends DCLogic {
       'Integrate retrieval-based methods with generative models to build systems that first retrieve relevant information from a large dataset and then use it to generate more accurate and contextually appropriate responses.',
       'Implement CI/CD pipelines to automate testing, building, and deploying applications, ensuring rapid and reliable releases while minimizing downtime and errors.'
     ]},
-    { company: 'Agile Web Solutions', role: 'Lead Software Developer', dates: 'Jun 2012 – Aug 2018', bullets: [
+    { company: 'Agile Web Solutions', role: 'Lead Software Developer', dates: 'Jun 2014 – Aug 2018', bullets: [
       'Developed dynamic applications using modern JavaScript frameworks like React, React Native and Vue.js.',
       'Integrated front-end components with RESTful APIs and GraphQL to enable seamless communication between front-end and back-end systems.',
       'Hands-on involvement in both front-end and back-end development, ensuring the overall system architecture and code quality are consistent across the stack.',
       'Experience with Git for version control, branch management, and collaboration in team-based projects.',
       'Played a key role in technical decision-making, from technology stack selection to implementation strategies for complex features and architectures.'
     ]},
-    { company: 'VU Software House', role: 'Front End Developer', dates: 'Aug 2009 – May 2012', bullets: [
+    { company: 'VU Software House', role: 'Front End Developer', dates: 'Aug 2012 – May 2014', bullets: [
       'Developed responsive web designs that ensure optimal user experience across various devices and screen sizes.',
       'Experience in mobile-first development and media queries to achieve cross-browser and cross-platform compatibility.',
       'Worked closely with UI/UX designers to transform wireframes, prototypes, and mockups into fully functional front-end code.',
@@ -642,5 +425,4 @@ class Component extends DCLogic {
 }
 </script>
 </body>
-
 </html>
